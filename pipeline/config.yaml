@@ -1,0 +1,64 @@
+project:
+  name: "Customer Intelligence Platform for E-Commerce"
+  seed: 42
+  data_dir: "data"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  output_dir: "data/outputs"
+
+data:
+  source: "kaggle"              # "kaggle" or "huggingface"
+  kaggle_dataset: "olistbr/brazilian-ecommerce"
+  hf_mirror_base: "https://huggingface.co/datasets/miminmoons/olist-ecommerce-for-delivery-and-review-prediction/resolve/main/data"
+  files:
+    - olist_customers_dataset.csv
+    - olist_geolocation_dataset.csv
+    - olist_order_items_dataset.csv
+    - olist_order_payments_dataset.csv
+    - olist_order_reviews_dataset.csv
+    - olist_orders_dataset.csv
+    - olist_products_dataset.csv
+    - olist_sellers_dataset.csv
+    - product_category_name_translation.csv
+
+feature_engineering:
+  outlier_cap_quantile: 0.99
+  sentiment_positive_threshold: 4      # review_score >= 4 -> positive
+  sentiment_negative_threshold: 2      # review_score <= 2 -> negative
+
+modeling:
+  test_size: 0.2
+  smote_sampling_strategy: "auto"
+  max_features_for_model: 60
+  # hyperparameters (tuned-light for speed)
+  logistic_C: 1.0
+  rf_n_estimators: 200
+  rf_max_depth: 12
+  rf_min_samples_leaf: 3
+
+clustering:
+  pca_variance_ratio: 0.95
+  k_min: 2
+  k_max: 10
+  n_clusters: null                  # null -> auto-select via elbow+silhouette
+
+nlp:
+  tfidf_max_features: 5000
+  tfidf_ngram_range: [1, 2]
+  tfidf_min_df: 2
+  min_comment_len: 10
+
+paths:
+  customer_features: "data/processed/customer_transactions.parquet"
+  order_features: "data/processed/order_features.parquet"
+  cluster_profiles: "data/outputs/clusters/cluster_profiles.csv"
+  cluster_artifacts: "data/outputs/clusters/kmeans.pkl"
+  pca_artifacts: "data/outputs/clusters/pca.pkl"
+  scaler_artifacts: "data/outputs/clusters/scaler.pkl"
+  enriched_table: "data/processed/customer_transactions_with_clusters.parquet"
+  final_table: "data/processed/customer_transactions_final.parquet"
+  models_dir: "data/outputs/models"
+  predictions_dir: "data/outputs/predictions"
+  sentiment_dir: "data/outputs/sentiment"
+  eda_dir: "data/outputs/eda"
+  integration_report: "data/outputs/integration_report.csv"

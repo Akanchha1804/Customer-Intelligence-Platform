@@ -8,7 +8,14 @@ node_modules/
 *.egg-info/
 dist/
 build/
-.streamlit/
+data/raw/
+data/processed/
+data/outputs/
+*.joblib
+*.pkl
+*.parquet
+*.png
+*.pdf
 *.log
 .DS_Store
 .idea/
@@ -16,7 +23,3 @@ build/
 *.swp
 *.swo
 *~
-data/raw/
-notebooks/data/raw/
-data/processed/
-data/outputs/

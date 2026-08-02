@@ -63,7 +63,36 @@ Streamlit dashboard.
 └── README.md
 ```
 
-## Quick start
+## Deployment
+
+The dashboard is deployed on **Streamlit Community Cloud**.
+
+### Quick deploy (one click)
+
+[![Deploy](https://static.streamlit.io/badges/streamlit-deploy.svg)](https://share.streamlit.io/Akanchha1804/Customer-Intelligence-Platform/main/app/app.py)
+
+### Manual deploy
+
+1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+2. Select the **Akanchha1804/Customer-Intelligence-Platform** repository.
+3. Set **Main file path** to `app/app.py`.
+4. Click **Deploy**.
+
+The app will automatically install dependencies from `requirements.txt` and
+start the Streamlit server. On first load it shows a prompt to run the
+pipeline — click **Run pipeline** in the sidebar or execute:
+
+```bash
+python pipeline/run_pipeline.py
+```
+
+### Local deployment
+
+```bash
+pip install -r requirements.txt
+python pipeline/run_pipeline.py
+streamlit run app/app.py
+```
 
 ```bash
 # 1. install dependencies

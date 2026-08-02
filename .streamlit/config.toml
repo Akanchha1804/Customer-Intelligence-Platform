@@ -1,0 +1,18 @@
+[server]
+headless = true
+port = 8501
+enableCORS = true
+enableXsrfProtection = true
+
+[theme]
+primaryColor = "#2E86AB"
+backgroundColor = "#FAFBFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1A1A2E"
+font = "Inter"
+
+[browser]
+gatherUsageStats = false
+
+[deployment]
+preferStaticSource = false

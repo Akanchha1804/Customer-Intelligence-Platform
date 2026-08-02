@@ -6,6 +6,7 @@ Reads the pipeline's outputs in data/processed and data/outputs, so run
 """
 from __future__ import annotations
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -64,8 +65,24 @@ page = st.sidebar.radio(
     ["Overview", "Customers & Segments", "Delivery Risk", "Sentiment", "Integration Story"],
 )
 
+st.sidebar.markdown("---")
+if st.sidebar.button("🔄 Regenerate data"):
+    with st.spinner("Running pipeline — this can take several minutes..."):
+        proc = subprocess.run(
+            [sys.executable, str(PROJECT_ROOT / "pipeline" / "run_pipeline.py")],
+            cwd=str(PROJECT_ROOT), capture_output=True, text=True,
+        )
+    st.sidebar.code(proc.stdout[-2500:])
+    if proc.returncode == 0:
+        st.cache_data.clear()
+        st.success("Pipeline finished. Reloading data...")
+        st.rerun()
+    else:
+        st.error("Pipeline failed — see log above.")
+
 if FINAL is None:
-    st.warning("No outputs found yet. Run `python pipeline/run_pipeline.py` first.")
+    st.warning("No outputs found yet. Run `python pipeline/run_pipeline.py` first, "
+               "or click **🔄 Regenerate data** in the sidebar.")
     st.stop()
 
 

@@ -9,6 +9,7 @@ node_modules/
 dist/
 build/
 data/raw/
+notebooks/data/raw/
 data/processed/
 data/outputs/
 *.joblib
